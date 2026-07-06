@@ -1,0 +1,234 @@
+// =============================================================================
+// Tham khảo: AppMain.cs dòng 446-508 (Inventory_TagDataReceived)
+//            - Cách nhận tag data và đẩy lên UI
+// Tham khảo: AppMain.cs dòng 978-1064 (StartConnect)
+//            - Quy trình kết nối: RegisterEvents → Connect → UpdateUI
+// =============================================================================
+
+using System.Collections.ObjectModel;
+using System.Collections.Generic;
+using System.Collections.Concurrent;
+using System.Linq;
+using SampleApp_Bluetooth.Services;
+
+using SampleApp_Bluetooth.Models;
+
+namespace SampleApp_Bluetooth
+{
+    public partial class MainPage : ContentPage
+    {
+        private IRfidService? _rfidService;
+        public ObservableCollection<SelectableTag> ScannedTags { get; set; } = new ObservableCollection<SelectableTag>();
+        private ConcurrentDictionary<string, SelectableTag> _tagMap = new ConcurrentDictionary<string, SelectableTag>();
+
+        public MainPage(IRfidService rfidService)
+        {
+            InitializeComponent();
+            _rfidService = rfidService;
+            
+            colTags.ItemsSource = ScannedTags;
+        }
+
+        protected override void OnDisappearing()
+        {
+            base.OnDisappearing();
+            if (_rfidService != null)
+            {
+                _rfidService.TagReadEvent -= RfidService_TagReadEvent;
+                _rfidService.TagProximityEvent -= RfidService_TagProximityEvent;
+                _rfidService.InventoryStartedEvent -= RfidService_InventoryStartedEvent;
+                _rfidService.InventoryStoppedEvent -= RfidService_InventoryStoppedEvent;
+                _rfidService.TriggerPressedEvent -= RfidService_TriggerPressedEvent;
+                _rfidService.TriggerReleasedEvent -= RfidService_TriggerReleasedEvent;
+            }
+        }
+
+        private void RfidService_TriggerPressedEvent(object? sender, EventArgs e)
+        {
+            if (_rfidService == null) return;
+            _rfidService.StartInventory();
+        }
+
+        private void RfidService_TriggerReleasedEvent(object? sender, EventArgs e)
+        {
+            if (_rfidService == null) return;
+            _rfidService.StopInventory();
+        }
+
+        private void OnTagsSelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            UpdateLocateButtonVisibility();
+        }
+
+        private void OnCheckBoxCheckedChanged(object sender, CheckedChangedEventArgs e)
+        {
+            UpdateLocateButtonVisibility();
+        }
+
+        private void UpdateLocateButtonVisibility()
+        {
+            // Kiểm tra xem có thẻ nào được chọn không (qua Checkbox hoặc Selection)
+            bool hasSelection = ScannedTags.Any(t => t.IsSelected);
+            btnLocateSelected.IsVisible = hasSelection;
+        }
+
+        private async void OnLocateSelectedClicked(object sender, EventArgs e)
+        {
+            var selectedTagIds = ScannedTags.Where(t => t.IsSelected).Select(t => t.TagId).ToList();
+            if (selectedTagIds.Count > 0 && _rfidService != null)
+            {
+                // Unsubscribe from trigger events so they don't fire here while on LocatePage
+                _rfidService.TriggerPressedEvent -= RfidService_TriggerPressedEvent;
+                _rfidService.TriggerReleasedEvent -= RfidService_TriggerReleasedEvent;
+                
+                await Navigation.PushAsync(new MultiLocatePage(selectedTagIds, _rfidService));
+            }
+        }
+
+        protected override void OnAppearing()
+        {
+            base.OnAppearing();
+            if (_rfidService != null)
+            {
+                // Unsubscribe first to ensure no duplicates
+                _rfidService.TagReadEvent -= RfidService_TagReadEvent;
+                _rfidService.TagProximityEvent -= RfidService_TagProximityEvent;
+                _rfidService.InventoryStartedEvent -= RfidService_InventoryStartedEvent;
+                _rfidService.InventoryStoppedEvent -= RfidService_InventoryStoppedEvent;
+                _rfidService.TriggerPressedEvent -= RfidService_TriggerPressedEvent;
+                _rfidService.TriggerReleasedEvent -= RfidService_TriggerReleasedEvent;
+                
+                // Re-subscribe
+                _rfidService.TagReadEvent += RfidService_TagReadEvent;
+                _rfidService.TagProximityEvent += RfidService_TagProximityEvent;
+                _rfidService.InventoryStartedEvent += RfidService_InventoryStartedEvent;
+                _rfidService.InventoryStoppedEvent += RfidService_InventoryStoppedEvent;
+                _rfidService.TriggerPressedEvent += RfidService_TriggerPressedEvent;
+                _rfidService.TriggerReleasedEvent += RfidService_TriggerReleasedEvent;
+            }
+        }
+
+        private void RfidService_InventoryStartedEvent(object? sender, EventArgs e)
+        {
+            _tagMap.Clear();
+            MainThread.BeginInvokeOnMainThread(() =>
+            {
+                ScannedTags.Clear();
+                btnStart.IsEnabled = false;
+                btnStop.IsEnabled = true;
+            });
+        }
+
+        private void RfidService_InventoryStoppedEvent(object? sender, EventArgs e)
+        {
+            MainThread.BeginInvokeOnMainThread(() =>
+            {
+                btnStart.IsEnabled = true;
+                btnStop.IsEnabled = false;
+            });
+        }
+
+        /// <summary>
+        /// Kết nối máy quét qua Bluetooth.
+        /// Tham khảo: AppMain.cs dòng 978-1064 (StartConnect)
+        /// Quy trình: Dò tìm → Kết nối → Đăng ký event → Cập nhật UI
+        /// </summary>
+        private async void OnConnectClicked(object? sender, EventArgs e)
+        {
+            if (_rfidService == null) return;
+            
+            btnConnect.IsEnabled = false;
+            lblStatus.Text = "Đang kết nối qua Bluetooth...";
+            
+            bool isConnected = await _rfidService.ConnectAsync();
+            
+            if (isConnected)
+            {
+                lblStatus.Text = "Đã kết nối";
+                lblStatus.TextColor = Colors.Green;
+                btnStart.IsEnabled = true;
+                btnConnect.Text = "Ngắt kết nối";
+                btnConnect.Clicked -= OnConnectClicked;
+                btnConnect.Clicked += OnDisconnectClicked;
+            }
+            else
+            {
+                lblStatus.Text = "Kết nối thất bại";
+                lblStatus.TextColor = Colors.Red;
+            }
+            btnConnect.IsEnabled = true;
+        }
+
+        /// <summary>
+        /// Ngắt kết nối.
+        /// Tham khảo: RFIDLibraryUtility.cs - Disconnect()
+        /// </summary>
+        private void OnDisconnectClicked(object? sender, EventArgs e)
+        {
+            if (_rfidService == null) return;
+            
+            _rfidService.Disconnect();
+            
+            lblStatus.Text = "Đã ngắt kết nối";
+            lblStatus.TextColor = Colors.Red;
+            btnStart.IsEnabled = false;
+            btnStop.IsEnabled = false;
+            
+            btnConnect.Text = "Kết nối máy quét";
+            btnConnect.Clicked -= OnDisconnectClicked;
+            btnConnect.Clicked += OnConnectClicked;
+        }
+
+        /// <summary>
+        /// Bắt đầu quét (Inventory).
+        /// Tham khảo: RFIDLibraryUtility.cs - InventoryPerform() → reader.Inventory.Perform()
+        /// </summary>
+        private void OnStartClicked(object? sender, EventArgs e)
+        {
+            if (_rfidService == null) return;
+            _rfidService.StartInventory();
+        }
+
+        /// <summary>
+        /// Dừng quét.
+        /// Tham khảo: RFIDLibraryUtility.cs - StopInventory() → reader.Inventory.Stop()
+        /// </summary>
+        private void OnStopClicked(object? sender, EventArgs e)
+        {
+            if (_rfidService == null) return;
+            _rfidService.StopInventory();
+        }
+
+        /// <summary>
+        /// Nhận dữ liệu tag và hiển thị lên danh sách.
+        /// Tham khảo: AppMain.cs dòng 446-508 (Inventory_TagDataReceived)
+        ///            - Lấy TagID từ event args, đẩy lên UI qua Invoke()
+        /// </summary>
+        private void RfidService_TagReadEvent(object? sender, string tagId)
+        {
+            if (!_tagMap.ContainsKey(tagId))
+            {
+                var newTag = new SelectableTag { TagId = tagId, IsSelected = false, Rssi = -100, Count = 1 };
+                if (_tagMap.TryAdd(tagId, newTag))
+                {
+                    MainThread.BeginInvokeOnMainThread(() =>
+                    {
+                        ScannedTags.Add(newTag);
+                    });
+                }
+            }
+        }
+
+        private void RfidService_TagProximityEvent(object? sender, (string TagId, short Rssi) e)
+        {
+            if (_tagMap.TryGetValue(e.TagId, out var existingTag))
+            {
+                MainThread.BeginInvokeOnMainThread(() =>
+                {
+                    existingTag.Rssi = e.Rssi;
+                    existingTag.Count++;
+                });
+            }
+        }
+    }
+}

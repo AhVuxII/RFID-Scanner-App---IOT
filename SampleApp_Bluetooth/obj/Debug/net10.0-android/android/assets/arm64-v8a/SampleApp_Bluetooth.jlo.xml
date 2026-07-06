@@ -1,0 +1,31 @@
+<api>
+  <jcw-types>
+    <type name="MainActivity" package="crc642ca9d38984a41f57" application_java_class="android.app.Application" mono_runtime_initialization="mono.MonoPackageManager.LoadApplication (context);" extends_type="crc6488302ad6e9e4df1a.MauiAppCompatActivity" partial_assembly_qualified_name="SampleApp_Bluetooth.MainActivity, SampleApp_Bluetooth">
+      <constructors>
+        <constructor name="MainActivity" method="n_.ctor:()V:" jni_signature="()V" managed_parameters="" retval="void" is_dynamically_registered="True" />
+        <constructor name="MainActivity" method="n_.ctor:(I)V:" jni_signature="(I)V" managed_parameters="System.Int32, System.Private.CoreLib" params="int p0" retval="void" is_dynamically_registered="True" super_call="p0" activate_call="p0" />
+      </constructors>
+      <methods>
+        <method name="onRequestPermissionsResult" method="n_onRequestPermissionsResult:(I[Ljava/lang/String;[I)V:GetOnRequestPermissionsResult_IarrayLjava_lang_String_arrayIHandler" jni_signature="(I[Ljava/lang/String;[I)V" params="int p0, java.lang.String[] p1, int[] p2" retval="void" is_dynamically_registered="True" super_call="p0, p1, p2" activate_call="p0, p1, p2" />
+      </methods>
+    </type>
+    <type name="MainApplication" package="crc642ca9d38984a41f57" application_java_class="android.app.Application" mono_runtime_initialization="mono.MonoPackageManager.LoadApplication (context);" extends_type="crc6488302ad6e9e4df1a.MauiApplication" is_application="True" partial_assembly_qualified_name="SampleApp_Bluetooth.MainApplication, SampleApp_Bluetooth" application_constructor="MainApplication" />
+    <type name="RfidService" package="crc641fa83df4dc40f6d0" application_java_class="android.app.Application" mono_runtime_initialization="mono.MonoPackageManager.LoadApplication (context);" extends_type="java.lang.Object" partial_assembly_qualified_name="SampleApp_Bluetooth.Platforms.Android.RfidService, SampleApp_Bluetooth">
+      <implemented_interfaces>
+        <interface name="com.zebra.rfid.api3.RfidEventsListener" />
+      </implemented_interfaces>
+      <constructors>
+        <constructor name="RfidService" method="n_.ctor:()V:" jni_signature="()V" managed_parameters="" retval="void" is_dynamically_registered="True" />
+      </constructors>
+      <methods>
+        <method name="eventReadNotify" method="n_eventReadNotify:(Lcom/zebra/rfid/api3/RfidReadEvents;)V:GetEventReadNotify_Lcom_zebra_rfid_api3_RfidReadEvents_Handler:Com.Zebra.Rfid.Api3.IRfidEventsListenerInvoker, XamarinZebraRFID" jni_signature="(Lcom/zebra/rfid/api3/RfidReadEvents;)V" params="com.zebra.rfid.api3.RfidReadEvents p0" retval="void" is_dynamically_registered="True" super_call="p0" activate_call="p0" />
+        <method name="eventStatusNotify" method="n_eventStatusNotify:(Lcom/zebra/rfid/api3/RfidStatusEvents;)V:GetEventStatusNotify_Lcom_zebra_rfid_api3_RfidStatusEvents_Handler:Com.Zebra.Rfid.Api3.IRfidEventsListenerInvoker, XamarinZebraRFID" jni_signature="(Lcom/zebra/rfid/api3/RfidStatusEvents;)V" params="com.zebra.rfid.api3.RfidStatusEvents p0" retval="void" is_dynamically_registered="True" super_call="p0" activate_call="p0" />
+      </methods>
+    </type>
+  </jcw-types>
+  <acw-types partial-assembly-name="SampleApp_Bluetooth" module-name="SampleApp_Bluetooth.dll">
+    <type assembly-qualified-name="SampleApp_Bluetooth.MainActivity, SampleApp_Bluetooth, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" compat-jni-name="sampleapp_bluetooth.MainActivity" java-key="crc642ca9d38984a41f57.MainActivity" managed-key="SampleApp_Bluetooth.MainActivity" partial-assembly-qualified-name="SampleApp_Bluetooth.MainActivity, SampleApp_Bluetooth" />
+    <type assembly-qualified-name="SampleApp_Bluetooth.MainApplication, SampleApp_Bluetooth, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" compat-jni-name="sampleapp_bluetooth.MainApplication" java-key="crc642ca9d38984a41f57.MainApplication" managed-key="SampleApp_Bluetooth.MainApplication" partial-assembly-qualified-name="SampleApp_Bluetooth.MainApplication, SampleApp_Bluetooth" />
+    <type assembly-qualified-name="SampleApp_Bluetooth.Platforms.Android.RfidService, SampleApp_Bluetooth, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" compat-jni-name="sampleapp_bluetooth.platforms.android.RfidService" java-key="crc641fa83df4dc40f6d0.RfidService" managed-key="SampleApp_Bluetooth.Platforms.Android.RfidService" partial-assembly-qualified-name="SampleApp_Bluetooth.Platforms.Android.RfidService, SampleApp_Bluetooth" />
+  </acw-types>
+</api>

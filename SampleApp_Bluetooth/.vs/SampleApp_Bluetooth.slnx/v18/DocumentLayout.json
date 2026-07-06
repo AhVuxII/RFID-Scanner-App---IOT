@@ -1,0 +1,105 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\T4TEK\\Phase_3\\SampleApp_Bluetooth\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{C5553C84-2DD8-8082-4E10-1F5BCF1CC064}|SampleApp_Bluetooth.csproj|d:\\t4tek\\phase_3\\sampleapp_bluetooth\\platforms\\android\\mainapplication.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C5553C84-2DD8-8082-4E10-1F5BCF1CC064}|SampleApp_Bluetooth.csproj|solutionrelative:platforms\\android\\mainapplication.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C5553C84-2DD8-8082-4E10-1F5BCF1CC064}|SampleApp_Bluetooth.csproj|d:\\t4tek\\phase_3\\sampleapp_bluetooth\\views\\locatepage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{C5553C84-2DD8-8082-4E10-1F5BCF1CC064}|SampleApp_Bluetooth.csproj|solutionrelative:views\\locatepage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C5553C84-2DD8-8082-4E10-1F5BCF1CC064}|SampleApp_Bluetooth.csproj|d:\\t4tek\\phase_3\\sampleapp_bluetooth\\views\\locatepage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C5553C84-2DD8-8082-4E10-1F5BCF1CC064}|SampleApp_Bluetooth.csproj|solutionrelative:views\\locatepage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C5553C84-2DD8-8082-4E10-1F5BCF1CC064}|SampleApp_Bluetooth.csproj|d:\\t4tek\\phase_3\\sampleapp_bluetooth\\views\\multilocatepage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{C5553C84-2DD8-8082-4E10-1F5BCF1CC064}|SampleApp_Bluetooth.csproj|solutionrelative:views\\multilocatepage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C5553C84-2DD8-8082-4E10-1F5BCF1CC064}|SampleApp_Bluetooth.csproj|d:\\t4tek\\phase_3\\sampleapp_bluetooth\\views\\multilocatepage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C5553C84-2DD8-8082-4E10-1F5BCF1CC064}|SampleApp_Bluetooth.csproj|solutionrelative:views\\multilocatepage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "MainApplication.cs",
+              "DocumentMoniker": "D:\\T4TEK\\Phase_3\\SampleApp_Bluetooth\\Platforms\\Android\\MainApplication.cs",
+              "RelativeDocumentMoniker": "Platforms\\Android\\MainApplication.cs",
+              "ToolTip": "D:\\T4TEK\\Phase_3\\SampleApp_Bluetooth\\Platforms\\Android\\MainApplication.cs",
+              "RelativeToolTip": "Platforms\\Android\\MainApplication.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-01T02:57:37.471Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "LocatePage.xaml.cs",
+              "DocumentMoniker": "D:\\T4TEK\\Phase_3\\SampleApp_Bluetooth\\Views\\LocatePage.xaml.cs",
+              "RelativeDocumentMoniker": "Views\\LocatePage.xaml.cs",
+              "ToolTip": "D:\\T4TEK\\Phase_3\\SampleApp_Bluetooth\\Views\\LocatePage.xaml.cs",
+              "RelativeToolTip": "Views\\LocatePage.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-01T02:45:38.614Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "LocatePage.xaml",
+              "DocumentMoniker": "D:\\T4TEK\\Phase_3\\SampleApp_Bluetooth\\Views\\LocatePage.xaml",
+              "RelativeDocumentMoniker": "Views\\LocatePage.xaml",
+              "ToolTip": "D:\\T4TEK\\Phase_3\\SampleApp_Bluetooth\\Views\\LocatePage.xaml",
+              "RelativeToolTip": "Views\\LocatePage.xaml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-07-01T02:45:31.854Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "MultiLocatePage.xaml.cs",
+              "DocumentMoniker": "D:\\T4TEK\\Phase_3\\SampleApp_Bluetooth\\Views\\MultiLocatePage.xaml.cs",
+              "RelativeDocumentMoniker": "Views\\MultiLocatePage.xaml.cs",
+              "ToolTip": "D:\\T4TEK\\Phase_3\\SampleApp_Bluetooth\\Views\\MultiLocatePage.xaml.cs",
+              "RelativeToolTip": "Views\\MultiLocatePage.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-01T02:30:35.296Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "MultiLocatePage.xaml",
+              "DocumentMoniker": "D:\\T4TEK\\Phase_3\\SampleApp_Bluetooth\\Views\\MultiLocatePage.xaml",
+              "RelativeDocumentMoniker": "Views\\MultiLocatePage.xaml",
+              "ToolTip": "D:\\T4TEK\\Phase_3\\SampleApp_Bluetooth\\Views\\MultiLocatePage.xaml",
+              "RelativeToolTip": "Views\\MultiLocatePage.xaml",
+              "ViewState": "AgIAABsAAAAAAAAAAAAAABkAAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-07-01T02:30:29.947Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

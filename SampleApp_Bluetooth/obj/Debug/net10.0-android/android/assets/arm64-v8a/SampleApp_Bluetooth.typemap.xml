@@ -1,0 +1,12 @@
+<api type="debug" assembly-name="SampleApp_Bluetooth" mvid="6cbfe9bd3a904a95b6a8862d0a1c74ea">
+  <java-to-managed>
+    <entry java-name="crc642ca9d38984a41f57/MainActivity" managed-name="SampleApp_Bluetooth.MainActivity, SampleApp_Bluetooth" managed-type-token-id="33554438" />
+    <entry java-name="crc642ca9d38984a41f57/MainApplication" managed-name="SampleApp_Bluetooth.MainApplication, SampleApp_Bluetooth" managed-type-token-id="33554439" />
+    <entry java-name="crc641fa83df4dc40f6d0/RfidService" managed-name="SampleApp_Bluetooth.Platforms.Android.RfidService, SampleApp_Bluetooth" managed-type-token-id="33554445" />
+  </java-to-managed>
+  <managed-to-java>
+    <entry java-name="crc642ca9d38984a41f57/MainActivity" managed-name="SampleApp_Bluetooth.MainActivity, SampleApp_Bluetooth" managed-type-token-id="33554438" />
+    <entry java-name="crc642ca9d38984a41f57/MainApplication" managed-name="SampleApp_Bluetooth.MainApplication, SampleApp_Bluetooth" managed-type-token-id="33554439" />
+    <entry java-name="crc641fa83df4dc40f6d0/RfidService" managed-name="SampleApp_Bluetooth.Platforms.Android.RfidService, SampleApp_Bluetooth" managed-type-token-id="33554445" />
+  </managed-to-java>
+</api>

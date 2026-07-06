@@ -1,0 +1,1 @@
+D:\T4TEK\Phase_3\SampleApp_Bluetooth\SampleApp_Bluetooth.csproj;x64

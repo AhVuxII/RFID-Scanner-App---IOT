@@ -1,0 +1,5 @@
+D:\T4TEK\Phase_3\SampleApp_Bluetooth\obj\Debug\net8.0-android\SampleApp_Bluetooth.csproj.AssemblyReference.cache
+D:\T4TEK\Phase_3\SampleApp_Bluetooth\obj\Debug\net8.0-android\SampleApp_Bluetooth.GeneratedMSBuildEditorConfig.editorconfig
+D:\T4TEK\Phase_3\SampleApp_Bluetooth\obj\Debug\net8.0-android\SampleApp_Bluetooth.AssemblyInfoInputs.cache
+D:\T4TEK\Phase_3\SampleApp_Bluetooth\obj\Debug\net8.0-android\SampleApp_Bluetooth.AssemblyInfo.cs
+D:\T4TEK\Phase_3\SampleApp_Bluetooth\obj\Debug\net8.0-android\SampleApp_Bluetooth.csproj.CoreCompileInputs.cache

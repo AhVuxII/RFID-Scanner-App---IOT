@@ -1,0 +1,147 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>SampleApp_Bluetooth</name>
+    </assembly>
+    <members>
+        <member name="P:SampleApp_Bluetooth.Models.TagData.TagID">
+            <summary>
+            Gets the Tag ID 
+            </summary>
+        </member>
+        <member name="P:SampleApp_Bluetooth.Models.TagData.PeakRSSI">
+            <summary>
+            Gets the Peak RSSI 
+            </summary>
+        </member>
+        <member name="P:SampleApp_Bluetooth.Models.TagData.Phase">
+            <summary>
+            Gets the Phase 
+            </summary>
+        </member>
+        <member name="P:SampleApp_Bluetooth.Models.TagData.AntennaID">
+            <summary>
+            Gets the antenna ID on which this tag is seen
+            </summary>
+        </member>
+        <member name="P:SampleApp_Bluetooth.Models.TagData.TagSeenCount">
+            <summary>
+            Gets the Tag seen count
+            </summary>
+        </member>
+        <member name="P:SampleApp_Bluetooth.Models.TagData.TagSeenTotalCount">
+            <summary>
+            Tag Seen Total Count
+            </summary>
+        </member>
+        <member name="P:SampleApp_Bluetooth.Models.TagData.AccessOperations">
+            <summary>
+            Taf Access operations
+            </summary>
+        </member>
+        <member name="P:SampleApp_Bluetooth.Models.TagData.ChannelIndex">
+            <summary>
+            Channel Index
+            </summary>
+        </member>
+        <member name="P:SampleApp_Bluetooth.Models.TagData.PC">
+            <summary>
+            Get/Set PC (Protocol Control) value
+            </summary>
+        </member>
+        <member name="M:SampleApp_Bluetooth.Platforms.Android.RfidService.ConnectAsync">
+            <summary>
+            Kết nối máy quét qua Bluetooth.
+            Tham khảo: RFIDLibraryUtility.cs - InitReaderList() + Connect()
+            Tham khảo: AppMain.cs dòng 978-1064 (StartConnect)
+            Quy trình: Lấy danh sách → Kết nối → Đăng ký event
+            </summary>
+        </member>
+        <member name="M:SampleApp_Bluetooth.Platforms.Android.RfidService.Disconnect">
+            <summary>
+            Ngắt kết nối.
+            Tham khảo: RFIDLibraryUtility.cs - Disconnect() → reader.Disconnect()
+            </summary>
+        </member>
+        <member name="M:SampleApp_Bluetooth.Platforms.Android.RfidService.StartInventory">
+            <summary>
+            Bắt đầu quét (Inventory).
+            Tham khảo: RFIDLibraryUtility.cs - InventoryPerform() → reader.Inventory.Perform()
+            </summary>
+        </member>
+        <member name="M:SampleApp_Bluetooth.Platforms.Android.RfidService.StopInventory">
+            <summary>
+            Dừng quét.
+            Tham khảo: RFIDLibraryUtility.cs - StopInventory() → reader.Inventory.Stop()
+            </summary>
+        </member>
+        <member name="M:SampleApp_Bluetooth.Platforms.Android.RfidService.StartLocate(System.String)">
+            <summary>
+            Bắt đầu dò vị trí thẻ (Tag Locationing).
+            </summary>
+        </member>
+        <member name="M:SampleApp_Bluetooth.Platforms.Android.RfidService.StopLocate">
+            <summary>
+            Dừng dò vị trí thẻ.
+            </summary>
+        </member>
+        <member name="M:SampleApp_Bluetooth.Platforms.Android.RfidService.EventReadNotify(Com.Zebra.Rfid.Api3.RfidReadEvents)">
+            <summary>
+            Event handler khi có tag được đọc.
+            Tham khảo: AppMain.cs dòng 446-508 (Inventory_TagDataReceived)
+            - Lấy tags từ buffer: rfidReader.Actions.GetReadTags(100)
+            - Lấy TagID từ mỗi tag và đẩy lên UI
+            </summary>
+        </member>
+        <member name="M:SampleApp_Bluetooth.Platforms.Android.RfidService.EventStatusNotify(Com.Zebra.Rfid.Api3.RfidStatusEvents)">
+            <summary>
+            Event handler cho các sự kiện trạng thái (pin, nhiệt độ, trigger, v.v.).
+            Tham khảo: AppMain.cs dòng 1097-1123 (RegisterEvents)
+            </summary>
+        </member>
+        <member name="T:SampleApp_Bluetooth.Services.IRfidService">
+            <summary>
+            Interface chung cho dịch vụ RFID.
+            Tham khảo: RFIDLibraryUtility.cs - các hàm Connect, Disconnect, InventoryPerform, StopInventory
+            </summary>
+        </member>
+        <member name="M:SampleApp_Bluetooth.MainPage.OnConnectClicked(System.Object,System.EventArgs)">
+            <summary>
+            Kết nối máy quét qua Bluetooth.
+            Tham khảo: AppMain.cs dòng 978-1064 (StartConnect)
+            Quy trình: Dò tìm → Kết nối → Đăng ký event → Cập nhật UI
+            </summary>
+        </member>
+        <member name="M:SampleApp_Bluetooth.MainPage.OnDisconnectClicked(System.Object,System.EventArgs)">
+            <summary>
+            Ngắt kết nối.
+            Tham khảo: RFIDLibraryUtility.cs - Disconnect()
+            </summary>
+        </member>
+        <member name="M:SampleApp_Bluetooth.MainPage.OnStartClicked(System.Object,System.EventArgs)">
+            <summary>
+            Bắt đầu quét (Inventory).
+            Tham khảo: RFIDLibraryUtility.cs - InventoryPerform() → reader.Inventory.Perform()
+            </summary>
+        </member>
+        <member name="M:SampleApp_Bluetooth.MainPage.OnStopClicked(System.Object,System.EventArgs)">
+            <summary>
+            Dừng quét.
+            Tham khảo: RFIDLibraryUtility.cs - StopInventory() → reader.Inventory.Stop()
+            </summary>
+        </member>
+        <member name="M:SampleApp_Bluetooth.MainPage.RfidService_TagReadEvent(System.Object,System.String)">
+            <summary>
+            Nhận dữ liệu tag và hiển thị lên danh sách.
+            Tham khảo: AppMain.cs dòng 446-508 (Inventory_TagDataReceived)
+                       - Lấy TagID từ event args, đẩy lên UI qua Invoke()
+            </summary>
+        </member>
+        <member name="T:SampleApp_Bluetooth.Resource">
+            <summary>
+            Android Resource Designer class.
+            Exposes the Android Resource designer assembly into the project Namespace.
+            </summary>
+        </member>
+    </members>
+</doc>

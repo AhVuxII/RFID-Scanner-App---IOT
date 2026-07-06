@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SampleApp_Bluetooth.MainPage"
+             Title="Máy quét RFID (Bluetooth)">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Spacing="25"
+            Padding="30,0"
+            VerticalOptions="Center">
+
+            <Label
+                Text="Kết nối qua Bluetooth"
+                FontSize="22"
+                HorizontalOptions="Center" />
+
+            <Label
+                x:Name="lblStatus"
+                Text="Chưa kết nối"
+                FontSize="18"
+                TextColor="Red"
+                HorizontalOptions="Center" />
+
+            <Button
+                x:Name="btnConnect"
+                Text="Kết nối máy quét"
+                Clicked="OnConnectClicked"
+                HorizontalOptions="Center" />
+
+            <Button
+                x:Name="btnStart"
+                Text="Bắt đầu quét"
+                Clicked="OnStartClicked"
+                HorizontalOptions="Center"
+                IsEnabled="False" />
+
+            <Button
+                x:Name="btnStop"
+                Text="Dừng quét"
+                Clicked="OnStopClicked"
+                HorizontalOptions="Center"
+                IsEnabled="False" />
+
+            <Label Text="Danh sách mã RFID đã quét:" FontSize="16" FontAttributes="Bold" Margin="0,20,0,10"/>
+            
+            <!-- Header Row -->
+            <Grid ColumnDefinitions="70, *, 60, 60" Padding="15,0,15,5">
+                <Label Grid.Column="0" Text="Locator" FontAttributes="Bold" VerticalOptions="Center" HorizontalOptions="Center"/>
+                <Label Grid.Column="1" Text="Mã RFID" FontAttributes="Bold" VerticalOptions="Center"/>
+                <Label Grid.Column="2" Text="Counts" FontAttributes="Bold" VerticalOptions="Center" HorizontalOptions="Center"/>
+                <Label Grid.Column="3" Text="RSSI" FontAttributes="Bold" VerticalOptions="Center" HorizontalOptions="End"/>
+            </Grid>
+            <BoxView HeightRequest="1" Color="Gray" Margin="0,0,0,5"/>
+
+            <Button x:Name="btnLocateSelected"
+                    Text="Dò các thẻ đã chọn"
+                    IsVisible="False"
+                    Clicked="OnLocateSelectedClicked"
+                    BackgroundColor="#9C27B0"
+                    TextColor="White"
+                    Margin="0,0,0,10"/>
+
+            <CollectionView x:Name="colTags" 
+                            HeightRequest="300"
+                            SelectionMode="Multiple"
+                            SelectionChanged="OnTagsSelectionChanged">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid ColumnDefinitions="70, *, 60, 60" Padding="15,5,15,5">
+                            <CheckBox Grid.Column="0" 
+                                      IsChecked="{Binding IsSelected}" 
+                                      VerticalOptions="Center" 
+                                      HorizontalOptions="Center"
+                                      Color="#2196F3"
+                                      CheckedChanged="OnCheckBoxCheckedChanged"/>
+                            <Label Grid.Column="1" 
+                                   Text="{Binding TagId}" 
+                                   VerticalOptions="Center" 
+                                   FontSize="14" />
+                            <Label Grid.Column="2" 
+                                   Text="{Binding Count}" 
+                                   VerticalOptions="Center" 
+                                   HorizontalOptions="Center"
+                                   FontSize="14" />
+                            <Label Grid.Column="3" 
+                                   Text="{Binding Rssi}" 
+                                   VerticalOptions="Center" 
+                                   HorizontalOptions="End"
+                                   FontSize="14" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
