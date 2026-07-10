@@ -27,7 +27,10 @@ namespace SampleApp_Bluetooth
             _rfidService = rfidService;
             
             colTags.ItemsSource = ScannedTags;
+
+            colTags.ItemsSource = ScannedTags;
         }
+
 
         protected override void OnDisappearing()
         {
@@ -69,7 +72,7 @@ namespace SampleApp_Bluetooth
         {
             // Kiểm tra xem có thẻ nào được chọn không (qua Checkbox hoặc Selection)
             bool hasSelection = ScannedTags.Any(t => t.IsSelected);
-            btnLocateSelected.IsVisible = hasSelection;
+            gridActionButtons.IsVisible = hasSelection;
         }
 
         private async void OnLocateSelectedClicked(object sender, EventArgs e)
@@ -82,6 +85,31 @@ namespace SampleApp_Bluetooth
                 _rfidService.TriggerReleasedEvent -= RfidService_TriggerReleasedEvent;
                 
                 await Navigation.PushAsync(new MultiLocatePage(selectedTagIds, _rfidService));
+            }
+        }
+
+
+        private async void OnGoToLocateClicked(object sender, EventArgs e)
+        {
+            if (_rfidService != null)
+            {
+                // Unsubscribe from trigger events so they don't fire here while on LocatePage
+                _rfidService.TriggerPressedEvent -= RfidService_TriggerPressedEvent;
+                _rfidService.TriggerReleasedEvent -= RfidService_TriggerReleasedEvent;
+                
+                await Navigation.PushAsync(new MultiLocatePage(new List<string>(), _rfidService));
+            }
+        }
+
+        private async void OnGoToInventoryClicked(object sender, EventArgs e)
+        {
+            if (_rfidService != null)
+            {
+                // Unsubscribe from trigger events so they don't fire here while on InventoryPage
+                _rfidService.TriggerPressedEvent -= RfidService_TriggerPressedEvent;
+                _rfidService.TriggerReleasedEvent -= RfidService_TriggerReleasedEvent;
+
+                await Navigation.PushAsync(new InventoryPage(_rfidService));
             }
         }
 
@@ -128,11 +156,9 @@ namespace SampleApp_Bluetooth
             });
         }
 
-        /// <summary>
         /// Kết nối máy quét qua Bluetooth.
         /// Tham khảo: AppMain.cs dòng 978-1064 (StartConnect)
         /// Quy trình: Dò tìm → Kết nối → Đăng ký event → Cập nhật UI
-        /// </summary>
         private async void OnConnectClicked(object? sender, EventArgs e)
         {
             if (_rfidService == null) return;
@@ -159,10 +185,8 @@ namespace SampleApp_Bluetooth
             btnConnect.IsEnabled = true;
         }
 
-        /// <summary>
         /// Ngắt kết nối.
         /// Tham khảo: RFIDLibraryUtility.cs - Disconnect()
-        /// </summary>
         private void OnDisconnectClicked(object? sender, EventArgs e)
         {
             if (_rfidService == null) return;
@@ -179,31 +203,25 @@ namespace SampleApp_Bluetooth
             btnConnect.Clicked += OnConnectClicked;
         }
 
-        /// <summary>
         /// Bắt đầu quét (Inventory).
         /// Tham khảo: RFIDLibraryUtility.cs - InventoryPerform() → reader.Inventory.Perform()
-        /// </summary>
         private void OnStartClicked(object? sender, EventArgs e)
         {
             if (_rfidService == null) return;
             _rfidService.StartInventory();
         }
 
-        /// <summary>
         /// Dừng quét.
         /// Tham khảo: RFIDLibraryUtility.cs - StopInventory() → reader.Inventory.Stop()
-        /// </summary>
         private void OnStopClicked(object? sender, EventArgs e)
         {
             if (_rfidService == null) return;
             _rfidService.StopInventory();
         }
 
-        /// <summary>
         /// Nhận dữ liệu tag và hiển thị lên danh sách.
         /// Tham khảo: AppMain.cs dòng 446-508 (Inventory_TagDataReceived)
         ///            - Lấy TagID từ event args, đẩy lên UI qua Invoke()
-        /// </summary>
         private void RfidService_TagReadEvent(object? sender, string tagId)
         {
             if (!_tagMap.ContainsKey(tagId))

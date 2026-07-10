@@ -8,27 +8,6 @@ using SampleApp_Bluetooth.Services;
 
 namespace SampleApp_Bluetooth.Platforms.Windows
 {
-    // GHI CHÚ QUAN TRỌNG (đọc trước khi sửa thêm):
-    //
-    // 1) Cổng COM9 "RFID Service" nói giao thức ZETI (Zebra Easy Text Interface),
-    //    là giao thức TEXT. Quy trình chuẩn theo tài liệu Zebra:
-    //       cn  -> thiết lập phiên làm việc (BẮT BUỘC chạy đầu tiên)
-    //       gv  -> lấy thông tin version (tùy chọn, để debug)
-    //       in  -> bắt đầu đọc tag (inventory)
-    //       a   -> ABORT / dừng thao tác đang chạy (KHÔNG PHẢI "stop", đã kiểm chứng
-    //              qua thiết bị thật: "stop" trả về "Command Not Found")
-    //
-    // 2) Windows tự tạo virtual COM port cho thiết bị SPP -> dùng System.IO.Ports.SerialPort
-    //    trực tiếp, KHÔNG dùng RfcommDeviceService/StreamSocket (đã xác nhận xung đột với
-    //    COM port do OS tạo ở các lần sửa trước).
-    //
-    // 3) Đã xác nhận qua test thật (raw byte log trên cả COM9 lẫn COM5): khi máy quét ở
-    //    chế độ SPP/ZETI, bóp/thả cò vật lý KHÔNG gửi bất kỳ dữ liệu nào lên host. Theo
-    //    tài liệu Zebra, việc cò vật lý điều khiển đọc trực tiếp là tính năng của chế độ
-    //    Bluetooth HID, không áp dụng cho SPP/ZETI. Vì vậy TriggerPressedEvent/
-    //    TriggerReleasedEvent bên dưới sẽ KHÔNG bao giờ được fire trong kiến trúc hiện tại -
-    //    việc bắt đầu/dừng quét chỉ thực hiện được qua lệnh phần mềm (StartInventory/
-    //    StopInventory), tức nút bấm trong app.
     public class WindowsRfidService : IRfidService
     {
         public event EventHandler<string> TagReadEvent;
@@ -46,10 +25,8 @@ namespace SampleApp_Bluetooth.Platforms.Windows
         private CancellationTokenSource _cts;
         private string _lastSentCommand;
 
-        /// <summary>
         /// Cổng COM "RFID Service" (Outgoing) xác định qua tab COM Ports trong
         /// Bluetooth Settings. Ví dụ "COM9".
-        /// </summary>
         public string PreferredPortName { get; set; } = "COM10";
 
         public int BaudRate { get; set; } = 115200;
@@ -188,15 +165,12 @@ namespace SampleApp_Bluetooth.Platforms.Windows
 
         private void ProcessLine(string line)
         {
-            // Dòng phản hồi trạng thái của lệnh, ví dụ:
-            // "Command: in,Status:Operation In Progress-Command Not Allowed"
             if (line.StartsWith("Command:", StringComparison.OrdinalIgnoreCase))
             {
                 System.Diagnostics.Debug.WriteLine($"[ZETI status] {line}");
                 return;
             }
 
-            // Dòng echo thuần của lệnh vừa gửi (ví dụ thiết bị lặp lại "in", "a", "cn")
             if (!string.IsNullOrEmpty(_lastSentCommand) &&
                 line.Equals(_lastSentCommand, StringComparison.OrdinalIgnoreCase))
             {
@@ -204,13 +178,11 @@ namespace SampleApp_Bluetooth.Platforms.Windows
                 return;
             }
 
-            // Thử parse như dòng dữ liệu tag: tìm token trông giống EPC (hex, đủ dài)
             var fields = line.Split(',');
             string epc = fields.FirstOrDefault(LooksLikeEpc);
 
             if (epc == null)
             {
-                // Không nhận diện được -> log để debug, không fire event tránh nhiễu UI
                 System.Diagnostics.Debug.WriteLine($"[ZETI unrecognized] {line}");
                 return;
             }
@@ -271,7 +243,7 @@ namespace SampleApp_Bluetooth.Platforms.Windows
 
         public void StopInventory()
         {
-            // Lệnh ZETI đúng để dừng thao tác là "a" (abort).
+            // Lệnh ZETI đúng để dừng quét là "a" (abort).
             SendCommand("a");
             InventoryStoppedEvent?.Invoke(this, EventArgs.Empty);
         }

@@ -3,10 +3,9 @@ using System.Threading.Tasks;
 
 namespace SampleApp_Bluetooth.Services
 {
-    /// <summary>
+    
     /// Interface chung cho dịch vụ RFID.
-    /// Tham khảo: RFIDLibraryUtility.cs - các hàm Connect, Disconnect, InventoryPerform, StopInventory
-    /// </summary>
+    /// Tham khảo code của hãng: RFIDLibraryUtility.cs - các hàm Connect, Disconnect, InventoryPerform, StopInventory
     public interface IRfidService
     {
         Task<bool> ConnectAsync();

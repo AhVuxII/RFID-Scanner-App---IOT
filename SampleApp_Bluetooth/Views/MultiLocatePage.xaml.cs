@@ -18,15 +18,25 @@ namespace SampleApp_Bluetooth
         public MultiLocatePage(List<string> selectedTagIds, IRfidService rfidService)
         {
             InitializeComponent();
+            BindingContext = this;
             _rfidService = rfidService;
 
+            // Mock dữ liệu sản phẩm để xem trước giao diện trong danh sách
+            int count = 1;
             foreach (var id in selectedTagIds)
             {
-                TargetTags.Add(new TargetTag { TagId = id, Progress = 0 });
+                TargetTags.Add(new TargetTag 
+                { 
+                    TagId = id, 
+                    Progress = 0,
+                    ProductName = $"Máy tính HP {count++}", // dữ liệu mẫu
+                    Quantity = 1 // dữ liệu mẫu
+                });
             }
 
             colTargetTags.ItemsSource = TargetTags;
         }
+
 
         protected override void OnAppearing()
         {
@@ -34,6 +44,7 @@ namespace SampleApp_Bluetooth
             if (_rfidService != null)
             {
                 _rfidService.TagProximityEvent += RfidService_TagProximityEvent;
+                _rfidService.LocationInfoEvent += RfidService_LocationInfoEvent;
                 _rfidService.TriggerPressedEvent += RfidService_TriggerPressedEvent;
                 _rfidService.TriggerReleasedEvent += RfidService_TriggerReleasedEvent;
             }
@@ -46,12 +57,16 @@ namespace SampleApp_Bluetooth
             if (_rfidService != null)
             {
                 _rfidService.TagProximityEvent -= RfidService_TagProximityEvent;
+                _rfidService.LocationInfoEvent -= RfidService_LocationInfoEvent;
                 _rfidService.TriggerPressedEvent -= RfidService_TriggerPressedEvent;
                 _rfidService.TriggerReleasedEvent -= RfidService_TriggerReleasedEvent;
                 
                 if (_isLocating)
                 {
-                    _rfidService.StopInventory();
+                    if (TargetTags.Count == 1)
+                        _rfidService.StopLocate();
+                    else
+                        _rfidService.StopInventory();
                     _isLocating = false;
                 }
             }
@@ -73,6 +88,7 @@ namespace SampleApp_Bluetooth
             });
         }
 
+        /// Cập nhật progress bar khi dùng Inventory (nhiều thẻ) - dựa trên RSSI.
         private void RfidService_TagProximityEvent(object? sender, (string TagId, short Rssi) e)
         {
             if (!_isLocating) return;
@@ -93,6 +109,40 @@ namespace SampleApp_Bluetooth
             }
         }
 
+        /// Cập nhật progress bar khi dùng TagLocationing (1 thẻ) - dựa trên RelativeDistance (0-100).
+        private void RfidService_LocationInfoEvent(object? sender, short relativeDistance)
+        {
+            if (!_isLocating || TargetTags.Count != 1) return;
+
+            MainThread.BeginInvokeOnMainThread(() =>
+            {
+                double progress = relativeDistance / 100.0;
+                if (progress < 0) progress = 0;
+                if (progress > 1) progress = 1;
+
+                TargetTags[0].Progress = progress;
+                TargetTags[0].LastSeenTime = DateTime.Now;
+            });
+        }
+
+        private void OnAddManualTagClicked(object sender, EventArgs e)
+        {
+            string? tagId = entManualTag.Text?.Trim().ToUpper();
+            if (!string.IsNullOrEmpty(tagId))
+            {
+                if (!TargetTags.Any(t => t.TagId == tagId))
+                {
+                    bool wasLocating = _isLocating;
+                    if (wasLocating) StopLocating();
+
+                    TargetTags.Add(new TargetTag { TagId = tagId, Progress = 0 });
+
+                    if (wasLocating) StartLocating();
+                }
+                entManualTag.Text = string.Empty;
+            }
+        }
+
         private void OnLocateClicked(object sender, EventArgs e)
         {
             if (_isLocating)
@@ -109,8 +159,16 @@ namespace SampleApp_Bluetooth
         {
             if (_rfidService != null && !_isLocating)
             {
-                // Thay vì TagLocationing API (chỉ dò 1 thẻ), ta dùng Inventory API để dò nhiều thẻ
-                _rfidService.StartInventory(); 
+                if (TargetTags.Count == 1)
+                {
+                    // Dùng TagLocationing API (chỉ dò 1 thẻ) - Hỗ trợ phần cứng tự kêu bíp
+                    _rfidService.StartLocate(TargetTags[0].TagId);
+                }
+                else
+                {
+                    // Dùng Inventory API để dò nhiều thẻ
+                    _rfidService.StartInventory(); 
+                }
                 _isLocating = true;
                 btnLocate.Text = "Dừng dò";
                 btnLocate.BackgroundColor = Colors.Red;
@@ -147,7 +205,14 @@ namespace SampleApp_Bluetooth
         {
             if (_rfidService != null && _isLocating)
             {
-                _rfidService.StopInventory();
+                if (TargetTags.Count == 1)
+                {
+                    _rfidService.StopLocate();
+                }
+                else
+                {
+                    _rfidService.StopInventory();
+                }
                 _isLocating = false;
                 btnLocate.Text = "Bắt đầu dò (hoặc bóp cò)";
                 btnLocate.BackgroundColor = Color.FromArgb("#2196F3");

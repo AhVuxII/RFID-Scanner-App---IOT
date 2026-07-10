@@ -28,25 +28,25 @@
     <AppXManifest Include="D:\T4TEK\Phase_3\SampleApp_Bluetooth\bin\Debug\net10.0-windows10.0.19041.0\win-x64\AppxManifest.xml">
       <PackagePath>AppxManifest.xml</PackagePath>
       <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
-      <Modified>2026-07-04T03:25:53.500</Modified>
+      <Modified>2026-07-10T06:55:12.872</Modified>
     </AppXManifest>
   </ItemGroup>
   <ItemGroup>
     <AppxPackagedFile Include="D:\T4TEK\Phase_3\SampleApp_Bluetooth\bin\Debug\net10.0-windows10.0.19041.0\win-x64\resources.pri">
       <PackagePath>resources.pri</PackagePath>
-      <Modified>2026-07-04T03:25:53.066</Modified>
+      <Modified>2026-07-10T06:55:12.594</Modified>
     </AppxPackagedFile>
     <AppxPackagedFile Include="D:\T4TEK\Phase_3\SampleApp_Bluetooth\bin\Debug\net10.0-windows10.0.19041.0\win-x64\SampleApp_Bluetooth.runtimeconfig.json">
       <PackagePath>SampleApp_Bluetooth.runtimeconfig.json</PackagePath>
-      <Modified>2026-07-02T03:08:18.343</Modified>
+      <Modified>2026-07-10T03:46:23.717</Modified>
     </AppxPackagedFile>
     <AppxPackagedFile Include="D:\T4TEK\Phase_3\SampleApp_Bluetooth\bin\Debug\net10.0-windows10.0.19041.0\win-x64\SampleApp_Bluetooth.dll">
       <PackagePath>SampleApp_Bluetooth.dll</PackagePath>
-      <Modified>2026-07-04T03:25:51.003</Modified>
+      <Modified>2026-07-10T06:55:11.069</Modified>
     </AppxPackagedFile>
     <AppxPackagedFile Include="D:\T4TEK\Phase_3\SampleApp_Bluetooth\obj\Debug\net10.0-windows10.0.19041.0\win-x64\apphost.exe">
       <PackagePath>SampleApp_Bluetooth.exe</PackagePath>
-      <Modified>2026-07-04T03:25:51.094</Modified>
+      <Modified>2026-07-10T06:55:11.146</Modified>
     </AppxPackagedFile>
     <AppxPackagedFile Include="D:\T4TEK\Phase_3\SampleApp_Bluetooth\obj\Debug\net10.0-windows10.0.19041.0\win-x64\resizetizer\sp\splashSplashScreen.scale-100.png">
       <PackagePath>splashSplashScreen.scale-100.png</PackagePath>
@@ -610,7 +610,7 @@
     </AppxPackagedFile>
     <AppxPackagedFile Include="D:\T4TEK\Phase_3\SampleApp_Bluetooth\bin\Debug\net10.0-windows10.0.19041.0\win-x64\SampleApp_Bluetooth.deps.json">
       <PackagePath>SampleApp_Bluetooth.deps.json</PackagePath>
-      <Modified>2026-07-04T03:25:52.423</Modified>
+      <Modified>2026-07-10T06:55:12.157</Modified>
     </AppxPackagedFile>
     <AppxPackagedFile Include="C:\Users\WINDOWS 11\.nuget\packages\microsoft.maui.controls.compatibility\10.0.0\lib\net10.0-windows10.0.19041\Microsoft.Maui.Controls.Compatibility.pri">
       <PackagePath>Microsoft.Maui.Controls.Compatibility.pri</PackagePath>

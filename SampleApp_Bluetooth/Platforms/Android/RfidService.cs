@@ -2,23 +2,6 @@
 // =============================================================================
 // RFID Service cho Android - Kết nối qua BLUETOOTH
 // =============================================================================
-// Nguồn gốc code tham khảo:
-//   1. AppMain.cs dòng 802-832 (DiscoverBTDevices)
-//      → Khởi tạo Readers với ENUM_TRANSPORT.Bluetooth
-//   2. RFIDLibraryUtility.cs dòng InitReaderList
-//      → Dò tìm danh sách máy quét: readers.AvailableRFIDReaderList
-//   3. RFIDLibraryUtility.cs dòng Connect/Disconnect
-//      → Kết nối: rfidReader.Connect() / rfidReader.Disconnect()
-//   4. AppMain.cs dòng 1097-1123 (RegisterEvents)
-//      → Đăng ký event: AddEventsListener, SetTagReadEvent, v.v.
-//   5. AppMain.cs dòng 446-508 (Inventory_TagDataReceived)
-//      → Đọc tag: rfidReader.Actions.GetReadTags(100)
-//   6. RFIDLibraryUtility.cs dòng InventoryPerform/StopInventory
-//      → Quét: rfidReader.Actions.Inventory.Perform() / .Stop()
-//
-// Thay đổi so với code USB gốc:
-//   - ENUM_TRANSPORT.Usb → ENUM_TRANSPORT.Bluetooth
-// =============================================================================
 
 using System;
 using System.Threading.Tasks;
@@ -48,8 +31,6 @@ namespace SampleApp_Bluetooth.Platforms.Android
 
         
         /// Kết nối máy quét qua Bluetooth.
-        /// Tham khảo: RFIDLibraryUtility.cs - InitReaderList() + Connect()
-        /// Tham khảo: AppMain.cs dòng 978-1064 (StartConnect)
         /// Quy trình: Lấy danh sách → Kết nối → Đăng ký event
         
         public async Task<bool> ConnectAsync()
@@ -59,7 +40,7 @@ namespace SampleApp_Bluetooth.Platforms.Android
             var mainActivity = Platform.CurrentActivity as MainActivity;
             if (mainActivity != null)
             {
-                // Tham khảo: ReaderModel.cs - CheckBTPermission
+                // Xin quyền bluetooth
                 mainActivity.CheckBTPermission(granted =>
                 {
                     if (granted)
@@ -111,10 +92,9 @@ namespace SampleApp_Bluetooth.Platforms.Android
             return await tcs.Task;
         }
 
-        /// <summary>
+        
         /// Ngắt kết nối.
-        /// Tham khảo: RFIDLibraryUtility.cs - Disconnect() → reader.Disconnect()
-        /// </summary>
+        
         public void Disconnect()
         {
             if (rfidReader != null && rfidReader.IsConnected)
@@ -123,10 +103,9 @@ namespace SampleApp_Bluetooth.Platforms.Android
             }
         }
 
-        /// <summary>
+        
         /// Bắt đầu quét (Inventory).
-        /// Tham khảo: RFIDLibraryUtility.cs - InventoryPerform() → reader.Inventory.Perform()
-        /// </summary>
+        
         public void StartInventory()
         {
             if (rfidReader != null && rfidReader.IsConnected)
@@ -136,10 +115,8 @@ namespace SampleApp_Bluetooth.Platforms.Android
             }
         }
 
-        /// <summary>
+        
         /// Dừng quét.
-        /// Tham khảo: RFIDLibraryUtility.cs - StopInventory() → reader.Inventory.Stop()
-        /// </summary>
         public void StopInventory()
         {
             if (rfidReader != null && rfidReader.IsConnected)
@@ -149,9 +126,9 @@ namespace SampleApp_Bluetooth.Platforms.Android
             }
         }
 
-        /// <summary>
+        
         /// Bắt đầu dò vị trí thẻ (Tag Locationing).
-        /// </summary>
+        
         public void StartLocate(string tagId)
         {
             if (rfidReader != null && rfidReader.IsConnected)
@@ -161,9 +138,8 @@ namespace SampleApp_Bluetooth.Platforms.Android
             }
         }
 
-        /// <summary>
         /// Dừng dò vị trí thẻ.
-        /// </summary>
+        
         public void StopLocate()
         {
             if (rfidReader != null && rfidReader.IsConnected)
@@ -173,12 +149,11 @@ namespace SampleApp_Bluetooth.Platforms.Android
             }
         }
 
-        /// <summary>
+        
         /// Event handler khi có tag được đọc.
-        /// Tham khảo: AppMain.cs dòng 446-508 (Inventory_TagDataReceived)
         /// - Lấy tags từ buffer: rfidReader.Actions.GetReadTags(100)
         /// - Lấy TagID từ mỗi tag và đẩy lên UI
-        /// </summary>
+        
         public void EventReadNotify(RfidReadEvents e)
         {
             var tags = rfidReader.Actions.GetReadTags(100);
@@ -196,10 +171,8 @@ namespace SampleApp_Bluetooth.Platforms.Android
             }
         }
 
-        /// <summary>
+        
         /// Event handler cho các sự kiện trạng thái (pin, nhiệt độ, trigger, v.v.).
-        /// Tham khảo: AppMain.cs dòng 1097-1123 (RegisterEvents)
-        /// </summary>
         public void EventStatusNotify(RfidStatusEvents e)
         {
             System.Diagnostics.Debug.WriteLine("Status Event: " + e.StatusEventData.StatusEventType);

@@ -87,6 +87,39 @@ namespace SampleApp_Bluetooth.Models
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
 
+        private string _productName = string.Empty;
+        private int _quantity = 1;
+
+        public string ProductName
+        {
+            get => _productName;
+            set
+            {
+                if (_productName != value)
+                {
+                    _productName = value;
+                    OnPropertyChanged();
+                    OnPropertyChanged(nameof(HasProductInfo));
+                }
+            }
+        }
+
+        public int Quantity
+        {
+            get => _quantity;
+            set
+            {
+                if (_quantity != value)
+                {
+                    _quantity = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public bool HasProductInfo => !string.IsNullOrEmpty(ProductName);
+
+
         private void UpdateColors()
         {
             DistanceText = $"{(int)(_progress * 100)}%";

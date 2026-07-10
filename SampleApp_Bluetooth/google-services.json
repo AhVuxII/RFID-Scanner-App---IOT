@@ -1,0 +1,30 @@
+// dùng để test push notification cho điện thoại, tạm thời không dùng đến.
+{
+  "project_info": {
+    "project_number": "1090789578465",
+    "project_id": "rfd85000-f0fb8",
+    "storage_bucket": "rfd85000-f0fb8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1090789578465:android:3caece5955bae2e2ce89a0",
+        "android_client_info": {
+          "package_name": "com.t4tek.sampleapp.bluetooth"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAhUZW8Y8WZ9aVJMM4UzyCYDjjhO3r4Oe8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

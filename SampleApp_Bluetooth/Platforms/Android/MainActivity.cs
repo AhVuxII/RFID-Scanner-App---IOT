@@ -1,6 +1,7 @@
 #if ANDROID
 using System;
 using Android.App;
+using Android.Content;
 using Android.Content.PM;
 using Android.OS;
 using AndroidX.Core.Content;
@@ -14,10 +15,15 @@ namespace SampleApp_Bluetooth
         const int BLUETOOTH_PERMISSION_REQUEST_CODE = 1001;
         private Action<bool> _onRequestPermissionsResult;
 
+        protected override void OnCreate(Bundle savedInstanceState)
+        {
+            base.OnCreate(savedInstanceState);
+        }
+
         public override void OnRequestPermissionsResult(int requestCode, string[] permissions, Permission[] grantResults)
         {
             base.OnRequestPermissionsResult(requestCode, permissions, grantResults);
-            
+
             if (requestCode == BLUETOOTH_PERMISSION_REQUEST_CODE)
             {
                 if (grantResults.Length > 0 && grantResults[0] == Permission.Granted)
@@ -59,3 +65,4 @@ namespace SampleApp_Bluetooth
     }
 }
 #endif
+
