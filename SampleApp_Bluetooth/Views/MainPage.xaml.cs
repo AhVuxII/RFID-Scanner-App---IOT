@@ -9,26 +9,33 @@ using System.Collections.ObjectModel;
 using System.Collections.Generic;
 using System.Collections.Concurrent;
 using System.Linq;
-using SampleApp_Bluetooth.Services;
-
 using SampleApp_Bluetooth.Models;
+using SampleApp_Bluetooth.Services;
 
 namespace SampleApp_Bluetooth
 {
     public partial class MainPage : ContentPage
     {
         private IRfidService? _rfidService;
+        private DatabaseService _dbService;
+        private OdooApiService _odooService;
         public ObservableCollection<SelectableTag> ScannedTags { get; set; } = new ObservableCollection<SelectableTag>();
         private ConcurrentDictionary<string, SelectableTag> _tagMap = new ConcurrentDictionary<string, SelectableTag>();
 
-        public MainPage(IRfidService rfidService)
+        public MainPage(IRfidService rfidService, DatabaseService dbService, OdooApiService odooService)
         {
             InitializeComponent();
             _rfidService = rfidService;
+            _dbService = dbService;
+            _odooService = odooService;
             
             colTags.ItemsSource = ScannedTags;
 
-            colTags.ItemsSource = ScannedTags;
+            // Hiển thị tên nhân viên đang đăng nhập
+            if (_dbService.CurrentUser != null)
+            {
+                lblWelcome.Text = $"Xin chào, {_dbService.CurrentUser.EmployeeName} ({_dbService.CurrentUser.Role})";
+            }
         }
 
 
@@ -80,6 +87,9 @@ namespace SampleApp_Bluetooth
             var selectedTagIds = ScannedTags.Where(t => t.IsSelected).Select(t => t.TagId).ToList();
             if (selectedTagIds.Count > 0 && _rfidService != null)
             {
+                // Dừng quét nếu đang quét
+                _rfidService.StopInventory();
+
                 // Unsubscribe from trigger events so they don't fire here while on LocatePage
                 _rfidService.TriggerPressedEvent -= RfidService_TriggerPressedEvent;
                 _rfidService.TriggerReleasedEvent -= RfidService_TriggerReleasedEvent;
@@ -93,6 +103,9 @@ namespace SampleApp_Bluetooth
         {
             if (_rfidService != null)
             {
+                // Dừng quét nếu đang quét
+                _rfidService.StopInventory();
+
                 // Unsubscribe from trigger events so they don't fire here while on LocatePage
                 _rfidService.TriggerPressedEvent -= RfidService_TriggerPressedEvent;
                 _rfidService.TriggerReleasedEvent -= RfidService_TriggerReleasedEvent;
@@ -105,11 +118,14 @@ namespace SampleApp_Bluetooth
         {
             if (_rfidService != null)
             {
+                // Dừng quét nếu đang quét
+                _rfidService.StopInventory();
+
                 // Unsubscribe from trigger events so they don't fire here while on InventoryPage
                 _rfidService.TriggerPressedEvent -= RfidService_TriggerPressedEvent;
                 _rfidService.TriggerReleasedEvent -= RfidService_TriggerReleasedEvent;
 
-                await Navigation.PushAsync(new InventoryPage(_rfidService));
+                await Navigation.PushAsync(new InventoryPage(_rfidService, _dbService));
             }
         }
 
@@ -191,6 +207,9 @@ namespace SampleApp_Bluetooth
         {
             if (_rfidService == null) return;
             
+            // Ép buộc dừng quét trước khi ngắt kết nối
+            _rfidService.StopInventory();
+            
             _rfidService.Disconnect();
             
             lblStatus.Text = "Đã ngắt kết nối";
@@ -220,8 +239,7 @@ namespace SampleApp_Bluetooth
         }
 
         /// Nhận dữ liệu tag và hiển thị lên danh sách.
-        /// Tham khảo: AppMain.cs dòng 446-508 (Inventory_TagDataReceived)
-        ///            - Lấy TagID từ event args, đẩy lên UI qua Invoke()
+        /// - Lấy TagID từ event args, đẩy lên UI qua Invoke()
         private void RfidService_TagReadEvent(object? sender, string tagId)
         {
             if (!_tagMap.ContainsKey(tagId))
@@ -246,6 +264,43 @@ namespace SampleApp_Bluetooth
                     existingTag.Rssi = e.Rssi;
                     existingTag.Count++;
                 });
+            }
+        }
+        private void OnLogoutClicked(object sender, EventArgs e)
+        {
+            // Dừng quét nếu đang quét
+            _rfidService?.StopInventory();
+            
+            // Ngắt kết nối RFID nếu đang kết nối
+            _rfidService?.Disconnect();
+            
+            // Đăng xuất
+            _dbService.Logout();
+
+            // Quay lại màn hình đăng nhập
+            var loginPage = new LoginPage(_dbService);
+            Application.Current!.Windows[0].Page = new NavigationPage(loginPage);
+        }
+
+        private async void OnTestOdooClicked(object sender, EventArgs e)
+        {
+            try
+            {
+                lblStatus.Text = "Đang lấy Token Odoo...";
+                lblStatus.TextColor = Colors.Orange;
+                
+                string token = await _odooService.AuthenticateAsync();
+                
+                lblStatus.Text = "Odoo Token OK!";
+                lblStatus.TextColor = Colors.Green;
+                
+                await DisplayAlert("Test Odoo", $"Lấy Token thành công!\n{token.Substring(0, Math.Min(token.Length, 20))}...", "OK");
+            }
+            catch (Exception ex)
+            {
+                lblStatus.Text = "Lỗi kết nối Odoo";
+                lblStatus.TextColor = Colors.Red;
+                await DisplayAlert("Lỗi Odoo", ex.Message, "OK");
             }
         }
     }

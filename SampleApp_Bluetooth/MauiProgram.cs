@@ -18,6 +18,12 @@ namespace SampleApp_Bluetooth
             builder.Logging.AddDebug();
 #endif
 
+            // Đăng ký SQLite Database Service
+            builder.Services.AddSingleton<DatabaseService>();
+
+            // Đăng ký Odoo API Service
+            builder.Services.AddSingleton<OdooApiService>();
+
             // Đăng ký RfidService cho Android (kết nối Bluetooth)
             // Tham khảo: RFIDLibraryUtility.cs - quy trình khởi tạo SDK
 #if ANDROID
@@ -25,6 +31,7 @@ namespace SampleApp_Bluetooth
 #elif WINDOWS
             builder.Services.AddSingleton<IRfidService, SampleApp_Bluetooth.Platforms.Windows.WindowsRfidService>();
 #endif
+            builder.Services.AddTransient<LoginPage>();
             builder.Services.AddTransient<MainPage>();
 
             return builder.Build();

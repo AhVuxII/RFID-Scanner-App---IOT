@@ -43,6 +43,11 @@ namespace SampleApp_Bluetooth
             base.OnAppearing();
             if (_rfidService != null)
             {
+                // Dọn dẹp trạng thái bị rò rỉ từ màn hình trước (nếu có)
+                _rfidService.StopInventory();
+                _rfidService.StopLocate();
+                _isLocating = false;
+
                 _rfidService.TagProximityEvent += RfidService_TagProximityEvent;
                 _rfidService.LocationInfoEvent += RfidService_LocationInfoEvent;
                 _rfidService.TriggerPressedEvent += RfidService_TriggerPressedEvent;

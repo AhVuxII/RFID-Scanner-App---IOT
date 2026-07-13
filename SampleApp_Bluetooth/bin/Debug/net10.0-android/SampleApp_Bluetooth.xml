@@ -6,106 +6,66 @@
     <members>
         <member name="M:SampleApp_Bluetooth.Platforms.Android.RfidService.ConnectAsync">
             Kết nối máy quét qua Bluetooth.
-            Tham khảo: RFIDLibraryUtility.cs - InitReaderList() + Connect()
-            Tham khảo: AppMain.cs dòng 978-1064 (StartConnect)
             Quy trình: Lấy danh sách → Kết nối → Đăng ký event
         </member>
         <member name="M:SampleApp_Bluetooth.Platforms.Android.RfidService.Disconnect">
-            <summary>
             Ngắt kết nối.
-            Tham khảo: RFIDLibraryUtility.cs - Disconnect() → reader.Disconnect()
-            </summary>
         </member>
         <member name="M:SampleApp_Bluetooth.Platforms.Android.RfidService.StartInventory">
-            <summary>
             Bắt đầu quét (Inventory).
-            Tham khảo: RFIDLibraryUtility.cs - InventoryPerform() → reader.Inventory.Perform()
-            </summary>
         </member>
         <member name="M:SampleApp_Bluetooth.Platforms.Android.RfidService.StopInventory">
-            <summary>
             Dừng quét.
-            Tham khảo: RFIDLibraryUtility.cs - StopInventory() → reader.Inventory.Stop()
-            </summary>
         </member>
         <member name="M:SampleApp_Bluetooth.Platforms.Android.RfidService.StartLocate(System.String)">
-            <summary>
             Bắt đầu dò vị trí thẻ (Tag Locationing).
-            </summary>
         </member>
         <member name="M:SampleApp_Bluetooth.Platforms.Android.RfidService.StopLocate">
-            <summary>
             Dừng dò vị trí thẻ.
-            </summary>
         </member>
         <member name="M:SampleApp_Bluetooth.Platforms.Android.RfidService.EventReadNotify(Com.Zebra.Rfid.Api3.RfidReadEvents)">
-            <summary>
             Event handler khi có tag được đọc.
-            Tham khảo: AppMain.cs dòng 446-508 (Inventory_TagDataReceived)
             - Lấy tags từ buffer: rfidReader.Actions.GetReadTags(100)
             - Lấy TagID từ mỗi tag và đẩy lên UI
-            </summary>
         </member>
         <member name="M:SampleApp_Bluetooth.Platforms.Android.RfidService.EventStatusNotify(Com.Zebra.Rfid.Api3.RfidStatusEvents)">
-            <summary>
             Event handler cho các sự kiện trạng thái (pin, nhiệt độ, trigger, v.v.).
-            Tham khảo: AppMain.cs dòng 1097-1123 (RegisterEvents)
-            </summary>
         </member>
         <member name="T:SampleApp_Bluetooth.Services.IRfidService">
-            <summary>
             Interface chung cho dịch vụ RFID.
-            Tham khảo: RFIDLibraryUtility.cs - các hàm Connect, Disconnect, InventoryPerform, StopInventory
-            </summary>
+            Tham khảo code của hãng: RFIDLibraryUtility.cs - các hàm Connect, Disconnect, InventoryPerform, StopInventory
         </member>
         <member name="M:SampleApp_Bluetooth.InventoryPage.RfidService_TagReadEvent(System.Object,System.String)">
-            <summary>
             Khi quét được 1 tag:
-            - Nếu mã có trong Expected → chuyển sang Found
-            - Nếu mã không có trong Expected → thêm vào Not Expected
-            </summary>
+            - Nếu mã có trong Expected → chuyển sang Found + lưu SQLite
+            - Nếu mã không có trong Expected → thêm vào Not Expected + lưu SQLite
         </member>
         <member name="M:SampleApp_Bluetooth.MainPage.OnConnectClicked(System.Object,System.EventArgs)">
-            <summary>
             Kết nối máy quét qua Bluetooth.
             Tham khảo: AppMain.cs dòng 978-1064 (StartConnect)
             Quy trình: Dò tìm → Kết nối → Đăng ký event → Cập nhật UI
-            </summary>
         </member>
         <member name="M:SampleApp_Bluetooth.MainPage.OnDisconnectClicked(System.Object,System.EventArgs)">
-            <summary>
             Ngắt kết nối.
             Tham khảo: RFIDLibraryUtility.cs - Disconnect()
-            </summary>
         </member>
         <member name="M:SampleApp_Bluetooth.MainPage.OnStartClicked(System.Object,System.EventArgs)">
-            <summary>
             Bắt đầu quét (Inventory).
             Tham khảo: RFIDLibraryUtility.cs - InventoryPerform() → reader.Inventory.Perform()
-            </summary>
         </member>
         <member name="M:SampleApp_Bluetooth.MainPage.OnStopClicked(System.Object,System.EventArgs)">
-            <summary>
             Dừng quét.
             Tham khảo: RFIDLibraryUtility.cs - StopInventory() → reader.Inventory.Stop()
-            </summary>
         </member>
         <member name="M:SampleApp_Bluetooth.MainPage.RfidService_TagReadEvent(System.Object,System.String)">
-            <summary>
             Nhận dữ liệu tag và hiển thị lên danh sách.
-            Tham khảo: AppMain.cs dòng 446-508 (Inventory_TagDataReceived)
-                       - Lấy TagID từ event args, đẩy lên UI qua Invoke()
-            </summary>
+            - Lấy TagID từ event args, đẩy lên UI qua Invoke()
         </member>
         <member name="M:SampleApp_Bluetooth.MultiLocatePage.RfidService_TagProximityEvent(System.Object,System.ValueTuple{System.String,System.Int16})">
-            <summary>
             Cập nhật progress bar khi dùng Inventory (nhiều thẻ) - dựa trên RSSI.
-            </summary>
         </member>
         <member name="M:SampleApp_Bluetooth.MultiLocatePage.RfidService_LocationInfoEvent(System.Object,System.Int16)">
-            <summary>
             Cập nhật progress bar khi dùng TagLocationing (1 thẻ) - dựa trên RelativeDistance (0-100).
-            </summary>
         </member>
         <member name="T:SampleApp_Bluetooth.Resource">
             <summary>

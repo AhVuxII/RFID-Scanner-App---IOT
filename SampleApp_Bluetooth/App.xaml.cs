@@ -2,10 +2,10 @@ namespace SampleApp_Bluetooth
 {
     public partial class App : Application
     {
-        public App(MainPage mainPage)
+        public App(LoginPage loginPage)
         {
             InitializeComponent();
-            MainPage = new NavigationPage(mainPage);
+            MainPage = new NavigationPage(loginPage);
         }
     }
 }

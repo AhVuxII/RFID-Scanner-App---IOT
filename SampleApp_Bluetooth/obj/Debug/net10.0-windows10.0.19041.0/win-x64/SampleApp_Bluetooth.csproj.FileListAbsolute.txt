@@ -188,3 +188,8 @@ D:\T4TEK\Phase_3\SampleApp_Bluetooth\obj\Debug\net10.0-windows10.0.19041.0\win-x
 D:\T4TEK\Phase_3\SampleApp_Bluetooth\obj\Debug\net10.0-windows10.0.19041.0\win-x64\MultipleQualifiersPerDimensionFound.txt
 D:\T4TEK\Phase_3\SampleApp_Bluetooth\obj\Debug\net10.0-windows10.0.19041.0\win-x64\ProjectArchitectures.txt
 D:\T4TEK\Phase_3\SampleApp_Bluetooth\bin\Debug\net10.0-windows10.0.19041.0\win-x64\System.IO.Ports.dll
+D:\T4TEK\Phase_3\SampleApp_Bluetooth\bin\Debug\net10.0-windows10.0.19041.0\win-x64\SQLite-net.dll
+D:\T4TEK\Phase_3\SampleApp_Bluetooth\bin\Debug\net10.0-windows10.0.19041.0\win-x64\SQLitePCLRaw.batteries_v2.dll
+D:\T4TEK\Phase_3\SampleApp_Bluetooth\bin\Debug\net10.0-windows10.0.19041.0\win-x64\SQLitePCLRaw.core.dll
+D:\T4TEK\Phase_3\SampleApp_Bluetooth\bin\Debug\net10.0-windows10.0.19041.0\win-x64\SQLitePCLRaw.provider.e_sqlite3.dll
+D:\T4TEK\Phase_3\SampleApp_Bluetooth\bin\Debug\net10.0-windows10.0.19041.0\win-x64\e_sqlite3.dll

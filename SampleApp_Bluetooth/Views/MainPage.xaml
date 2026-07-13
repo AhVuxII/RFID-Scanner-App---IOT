@@ -10,6 +10,26 @@
             Padding="30,0"
             VerticalOptions="Center">
 
+            <!-- Thông tin người dùng -->
+            <Grid ColumnDefinitions="*, Auto" Margin="0,10,0,0">
+                <Label x:Name="lblWelcome"
+                       Grid.Column="0"
+                       Text="Xin chào"
+                       FontSize="14"
+                       TextColor="#2196F3"
+                       VerticalOptions="Center" />
+                <Button Grid.Column="1"
+                        Text="Đăng xuất"
+                        BackgroundColor="#F44336"
+                        TextColor="White"
+                        FontSize="12"
+                        HeightRequest="35"
+                        Padding="10,0"
+                        Clicked="OnLogoutClicked" />
+            </Grid>
+
+            <BoxView HeightRequest="1" Color="#333333" Margin="0,5,0,5"/>
+
             <Label
                 Text="Kết nối qua Bluetooth"
                 FontSize="22"
@@ -27,6 +47,14 @@
                 Text="Kết nối máy quét"
                 Clicked="OnConnectClicked"
                 HorizontalOptions="Center" />
+
+            <Button
+                x:Name="btnTestOdoo"
+                Text="Test Kết nối Odoo API"
+                Clicked="OnTestOdooClicked"
+                HorizontalOptions="Center"
+                BackgroundColor="#2196F3"
+                TextColor="White" />
 
             <Button
                 x:Name="btnStart"
